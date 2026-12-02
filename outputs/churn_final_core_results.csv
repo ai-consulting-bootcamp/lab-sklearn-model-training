@@ -1,0 +1,10 @@
+Metric,Value
+Selected K,9.0
+Accuracy,0.7856635911994322
+Precision,0.644
+Recall,0.4304812834224599
+F1 Score,0.5160256410256411
+True Negatives,946.0
+False Positives,89.0
+False Negatives,213.0
+True Positives,161.0

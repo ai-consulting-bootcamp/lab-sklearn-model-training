@@ -1,0 +1,19 @@
+cat >> .gitignore <<'EOF'
+
+# macOS system files
+.DS_Store
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local environments
+.env
+.venv/
+EOFdata/*.csv
+
+# Raw customer churn dataset
+data/*.csv
