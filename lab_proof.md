@@ -20,7 +20,13 @@ Result: there are no missing values. Malignant tumors have larger mean radius, m
 ![Step 2 output, part 2: no missing values](proof_images/step2_missing2.png)
 ![Step 2 feature charts: malignant vs benign](proof_images/step2_charts.png)
 
-(Steps 2 to 7 go here later: one line each plus a screenshot.)
+Run: Step 3 code cell in `breast_cancer_knn.ipynb`. It separates the features (X) from the target (y) and splits them 80% / 20% with `train_test_split(test_size=0.2, random_state=42, stratify=y)`.
+
+Result: 455 training samples and 114 test samples. Because of `stratify=y`, both sets have almost the same mix of classes. The training set has 170 malignant (37.4%) and 285 benign (62.6%). The test set has 42 malignant (36.8%) and 72 benign (63.2%). The model only learns from the training set, and the test set stays hidden until the evaluation.
+
+![Step 3 train/test split output](proof_images/step3_split.png)
+
+
 
 ## 3. Final output
 (The final results go here: accuracy, the confusion matrix, the best K, and the churn results.)
@@ -28,7 +34,7 @@ Result: there are no missing values. Malignant tumors have larger mean radius, m
 ## 4. One failure or limitation
 Problem: the lab says malignant = 1 and benign = 0, and its template prints and charts use those labels. In this dataset it is the opposite. `cancer_data.target_names` is `['malignant', 'benign']`, so 0 = malignant (212 samples) and 1 = benign (357 samples). The course staff confirmed the template mixes this up.
 
-What I changed: I corrected the labels in the Step 1 print lines and in the Step 2 chart legends. The numbers did not change, only the names.
+What I changed: I corrected the labels in the Step 1 print lines, in the Step 2 chart legends and in the Step 3 class distribution prints. The numbers did not change, only the names.
 
 What I will do in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I will use `pos_label=0` so they measure malignant, and I will fix the confusion matrix labels too.
 
