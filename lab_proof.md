@@ -26,7 +26,11 @@ Result: 455 training samples and 114 test samples. Because of `stratify=y`, both
 
 ![Step 3 train/test split output](proof_images/step3_split.png)
 
+Run: Step 4 code cell in `breast_cancer_knn.ipynb`. It creates `KNeighborsClassifier(n_neighbors=5)` and trains it with `knn.fit(X_train, y_train)`.
 
+Result: the model trained without errors and printed `KNN classifier trained successfully!` and `Number of neighbors (k): 5`. KNN predicts a new patient by finding the 5 closest training patients (by their 30 measurements) and taking the most common diagnosis among them. It was trained on the training set only (455 patients), so the 114 test patients are still unseen.
+
+![Step 4 KNN training output](proof_images/step4_train.png)
 
 ## 3. Final output
 (The final results go here: accuracy, the confusion matrix, the best K, and the churn results.)
