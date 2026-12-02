@@ -1,0 +1,482 @@
+/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:172: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+Loading customer churn dataset...
+Dataset loaded successfully.
+
+Dataset shape: (7043, 21)
+
+First five rows:
+   customerID  gender  SeniorCitizen  ... MonthlyCharges TotalCharges  Churn
+0  7590-VHVEG  Female              0  ...          29.85        29.85     No
+1  5575-GNVDE    Male              0  ...          56.95       1889.5     No
+2  3668-QPYBK    Male              0  ...          53.85       108.15    Yes
+3  7795-CFOCW    Male              0  ...          42.30      1840.75     No
+4  9237-HQITU  Female              0  ...          70.70       151.65    Yes
+
+[5 rows x 21 columns]
+=== DATASET COLUMNS ===
+['customerID', 'gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn']
+
+=== DATASET INFORMATION ===
+<class 'pandas.DataFrame'>
+RangeIndex: 7043 entries, 0 to 7042
+Data columns (total 21 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   customerID        7043 non-null   str    
+ 1   gender            7043 non-null   str    
+ 2   SeniorCitizen     7043 non-null   int64  
+ 3   Partner           7043 non-null   str    
+ 4   Dependents        7043 non-null   str    
+ 5   tenure            7043 non-null   int64  
+ 6   PhoneService      7043 non-null   str    
+ 7   MultipleLines     7043 non-null   str    
+ 8   InternetService   7043 non-null   str    
+ 9   OnlineSecurity    7043 non-null   str    
+ 10  OnlineBackup      7043 non-null   str    
+ 11  DeviceProtection  7043 non-null   str    
+ 12  TechSupport       7043 non-null   str    
+ 13  StreamingTV       7043 non-null   str    
+ 14  StreamingMovies   7043 non-null   str    
+ 15  Contract          7043 non-null   str    
+ 16  PaperlessBilling  7043 non-null   str    
+ 17  PaymentMethod     7043 non-null   str    
+ 18  MonthlyCharges    7043 non-null   float64
+ 19  TotalCharges      7043 non-null   str    
+ 20  Churn             7043 non-null   str    
+dtypes: float64(1), int64(2), str(18)
+memory usage: 1.9 MB
+
+=== SUMMARY STATISTICS ===
+       SeniorCitizen       tenure  MonthlyCharges
+count    7043.000000  7043.000000     7043.000000
+mean        0.162147    32.371149       64.761692
+std         0.368612    24.559481       30.090047
+min         0.000000     0.000000       18.250000
+25%         0.000000     9.000000       35.500000
+50%         0.000000    29.000000       70.350000
+75%         0.000000    55.000000       89.850000
+max         1.000000    72.000000      118.750000
+
+=== MISSING VALUES ===
+customerID          0
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+Churn               0
+dtype: int64
+
+Total missing values: 0
+
+Duplicate rows: 0
+=== CUSTOMER CHURN DISTRIBUTION ===
+Churn
+No     5174
+Yes    1869
+Name: count, dtype: int64
+
+Percentage distribution:
+Churn
+No     73.46
+Yes    26.54
+Name: proportion, dtype: float64
+Original dataset shape: (7043, 21)
+Working dataset shape: (7043, 21)
+=== DATA QUALITY INVESTIGATION ===
+TotalCharges data type: str
+MonthlyCharges data type: float64
+
+Missing values before conversion: 0
+Blank TotalCharges values: 11
+      tenure  MonthlyCharges TotalCharges Churn
+488        0           52.55                 No
+753        0           20.25                 No
+936        0           80.85                 No
+1082       0           25.75                 No
+1340       0           56.05                 No
+3331       0           19.85                 No
+3826       0           25.35                 No
+4380       0           20.00                 No
+5218       0           19.70                 No
+6670       0           73.35                 No
+6754       0           61.90                 No
+Corrected TotalCharges data type: float64
+
+Missing values after conversion: 11
+
+Records with missing TotalCharges:
+      tenure  MonthlyCharges  TotalCharges Churn
+488        0           52.55           NaN    No
+753        0           20.25           NaN    No
+936        0           80.85           NaN    No
+1082       0           25.75           NaN    No
+1340       0           56.05           NaN    No
+3331       0           19.85           NaN    No
+3826       0           25.35           NaN    No
+4380       0           20.00           NaN    No
+5218       0           19.70           NaN    No
+6670       0           73.35           NaN    No
+6754       0           61.90           NaN    No
+Tenure of customers with missing TotalCharges:
+tenure
+0    11
+Name: count, dtype: int64
+
+Number of affected customers: 11
+Missing TotalCharges replaced with zero: 11
+
+=== REMAINING MISSING VALUES ===
+customerID          0
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+Churn               0
+dtype: int64
+
+Total remaining missing values: 0
+Dataset shape after cleaning: (7043, 21)
+Customer identifier removed.
+
+Remaining columns:
+['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn']
+
+Dataset shape: (7043, 20)
+=== TARGET ENCODING ===
+Churn
+0    5174
+1    1869
+Name: count, dtype: int64
+
+Churn (1): 1869
+No Churn (0): 5174
+
+PASS: Target encoding verified.
+Features shape: (7043, 19)
+Target shape: (7043,)
+=== NUMERICAL FEATURES ===
+['SeniorCitizen', 'tenure', 'MonthlyCharges', 'TotalCharges']
+
+=== CATEGORICAL FEATURES ===
+['gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod']
+
+Number of numerical features: 4
+Number of categorical features: 15
+Categorical encoding configured successfully.
+Categorical columns: 15
+Numerical columns: 4
+PASS: Missing values handled.
+PASS: Customer identifier removed.
+PASS: Target excluded from input features.
+PASS: Binary target encoding verified.
+PASS: Features and target dimensions match.
+
+Data preprocessing completed successfully.
+Encoding is configured for fitting after splitting.
+=== CUSTOMER CHURN DATA SPLIT ===
+Training samples: 5634
+Testing samples: 1409
+Training features: 19
+Testing features: 19
+=== ORIGINAL TARGET DISTRIBUTION ===
+Churn
+0    5174
+1    1869
+Name: count, dtype: int64
+Churn
+0    73.46
+1    26.54
+Name: proportion, dtype: float64
+
+=== TRAINING TARGET DISTRIBUTION ===
+Churn
+0    4139
+1    1495
+Name: count, dtype: int64
+Churn
+0    73.46
+1    26.54
+Name: proportion, dtype: float64
+
+=== TESTING TARGET DISTRIBUTION ===
+Churn
+0    1035
+1     374
+Name: count, dtype: int64
+Churn
+0    73.46
+1    26.54
+Name: proportion, dtype: float64
+=== ENCODED DATASET DIMENSIONS ===
+Encoded training shape: (5634, 45)
+Encoded testing shape: (1409, 45)
+
+Encoding completed successfully.
+=== ENCODED FEATURES ===
+['categorical__gender_Female' 'categorical__gender_Male'
+ 'categorical__Partner_No' 'categorical__Partner_Yes'
+ 'categorical__Dependents_No' 'categorical__Dependents_Yes'
+ 'categorical__PhoneService_No' 'categorical__PhoneService_Yes'
+ 'categorical__MultipleLines_No'
+ 'categorical__MultipleLines_No phone service'
+ 'categorical__MultipleLines_Yes' 'categorical__InternetService_DSL'
+ 'categorical__InternetService_Fiber optic'
+ 'categorical__InternetService_No' 'categorical__OnlineSecurity_No'
+ 'categorical__OnlineSecurity_No internet service'
+ 'categorical__OnlineSecurity_Yes' 'categorical__OnlineBackup_No'
+ 'categorical__OnlineBackup_No internet service'
+ 'categorical__OnlineBackup_Yes' 'categorical__DeviceProtection_No'
+ 'categorical__DeviceProtection_No internet service'
+ 'categorical__DeviceProtection_Yes' 'categorical__TechSupport_No'
+ 'categorical__TechSupport_No internet service'
+ 'categorical__TechSupport_Yes' 'categorical__StreamingTV_No'
+ 'categorical__StreamingTV_No internet service'
+ 'categorical__StreamingTV_Yes' 'categorical__StreamingMovies_No'
+ 'categorical__StreamingMovies_No internet service'
+ 'categorical__StreamingMovies_Yes' 'categorical__Contract_Month-to-month'
+ 'categorical__Contract_One year' 'categorical__Contract_Two year'
+ 'categorical__PaperlessBilling_No' 'categorical__PaperlessBilling_Yes'
+ 'categorical__PaymentMethod_Bank transfer (automatic)'
+ 'categorical__PaymentMethod_Credit card (automatic)'
+ 'categorical__PaymentMethod_Electronic check'
+ 'categorical__PaymentMethod_Mailed check' 'numerical__SeniorCitizen'
+ 'numerical__tenure' 'numerical__MonthlyCharges' 'numerical__TotalCharges']/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:755: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:1047: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:1346: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:1379: UserWarning: Tight layout not applied. tight_layout cannot make Axes height small enough to accommodate all Axes decorations.
+  plt.tight_layout()
+/Users/soma.debdas/Documents/ironhack/Week1Day3/lab-sklearn-model-training/churn_prediction.py:1387: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+
+Number of original features: 19
+Number of encoded features: 45
+   categorical__gender_Female  ...  numerical__TotalCharges
+0                         0.0  ...                  1701.65
+1                         0.0  ...                  1151.55
+2                         0.0  ...                   590.35
+3                         1.0  ...                  1905.70
+4                         0.0  ...                    44.55
+
+[5 rows x 45 columns]
+Customer churn KNN model trained successfully!
+Number of neighbors (K): 5
+Training samples: 5634
+Input features: 45
+Model classes: [0 1]
+Training predictions: 5634
+Testing predictions: 1409
+   Actual  Predicted  Correct
+0       0          0     True
+1       0          1    False
+2       0          0     True
+3       0          1    False
+4       0          0     True
+5       0          1    False
+6       0          0     True
+7       0          0     True
+8       0          0     True
+9       1          0    False
+=== CUSTOMER CHURN MODEL PERFORMANCE ===
+Training Accuracy: 0.8280
+Test Accuracy: 0.7644
+Test Precision: 0.5739
+Test Recall: 0.4358
+Test F1 Score: 0.4954
+=== CHURN CONFUSION MATRIX ===
+[[914 121]
+ [211 163]]
+
+True Negatives: 914
+False Positives: 121
+False Negatives: 211
+True Positives: 163
+=== CUSTOMER CHURN CLASSIFICATION REPORT ===
+              precision    recall  f1-score   support
+
+    No Churn       0.81      0.88      0.85      1035
+       Churn       0.57      0.44      0.50       374
+
+    accuracy                           0.76      1409
+   macro avg       0.69      0.66      0.67      1409
+weighted avg       0.75      0.76      0.75      1409
+
+                     Model  Accuracy  Recall
+0  Majority Class Baseline    0.7346  0.0000
+1                KNN (K=5)    0.7644  0.4358
+Accuracy improvement: 2.98 percentage points
+Cross-validation experiment configured.
+K values: [1, 3, 5, 7, 9, 11, 15]
+Number of folds: 5
+============================================================
+CUSTOMER CHURN - KNN EXPERIMENTS
+============================================================
+K= 1: Accuracy=0.7146, Precision=0.4634, Recall=0.4656, F1=0.4641
+K= 3: Accuracy=0.7441, Precision=0.5216, Recall=0.4415, F1=0.4779
+K= 5: Accuracy=0.7655, Precision=0.5764, Recall=0.4435, F1=0.5006
+K= 7: Accuracy=0.7733, Precision=0.6037, Recall=0.4268, F1=0.4993
+K= 9: Accuracy=0.7806, Precision=0.6279, Recall=0.4274, F1=0.5081
+K=11: Accuracy=0.7826, Precision=0.6403, Recall=0.4134, F1=0.5019
+K=15: Accuracy=0.7815, Precision=0.6429, Recall=0.3973, F1=0.4910
+=== KNN EXPERIMENTAL RESULTS ===
+    K  Accuracy  Precision  Recall      F1
+0   1    0.7146     0.4634  0.4656  0.4641
+1   3    0.7441     0.5216  0.4415  0.4779
+2   5    0.7655     0.5764  0.4435  0.5006
+3   7    0.7733     0.6037  0.4268  0.4993
+4   9    0.7806     0.6279  0.4274  0.5081
+5  11    0.7826     0.6403  0.4134  0.5019
+6  15    0.7815     0.6429  0.3973  0.4910
+Experimental results saved successfully.
+=== BEST K BY EVALUATION METRIC ===
+Best Accuracy: K=11, Score=0.7826
+Best Precision: K=15, Score=0.6429
+Best Recall: K=1, Score=0.4656
+Best F1: K=9, Score=0.5081
+
+Selected K: 9
+Selection criterion: Highest validation F1 score
+Best validation F1: 0.5081
+=== SELECTED KNN MODEL PERFORMANCE ===
+Selected K: 9
+Test Accuracy: 0.7857
+Test Precision: 0.6440
+Test Recall: 0.4305
+Test F1 Score: 0.5160
+
+Confusion Matrix:
+[[946  89]
+ [213 161]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    No Churn       0.82      0.91      0.86      1035
+       Churn       0.64      0.43      0.52       374
+
+    accuracy                           0.79      1409
+   macro avg       0.73      0.67      0.69      1409
+weighted avg       0.77      0.79      0.77      1409
+
+      Metric  Baseline K=5  Selected K=9  Change (pp)
+0   Accuracy        0.7644        0.7857       2.1292
+1  Precision        0.5739        0.6440       7.0056
+2     Recall        0.4358        0.4305      -0.5348
+3   F1 Score        0.4954        0.5160       2.0585
+=== FINAL CORE MODEL PERFORMANCE ===
+Selected K: 9
+Accuracy: 78.57%
+Precision: 64.40%
+Recall: 43.05%
+F1 Score: 51.60%
+
+Majority-class baseline: 73.46%
+Accuracy improvement over majority baseline: 5.11 percentage points
+
+=== BUSINESS INTERPRETATION ===
+Correctly identified churners: 161
+Missed churners: 213
+Unnecessary retention alerts: 89
+Correctly identified non-churners: 946
+
+Churn detection rate: 43.05%
+Missed churn rate: 56.95%
+
+=== CHURN RATE BY CONTRACT ===
+                Customers  Churned  Churn_Rate
+Contract                                      
+Month-to-month       3102     1326       42.75
+One year             1173      130       11.08
+Two year             1359       39        2.87
+
+=== CHURN RATE BY INTERNETSERVICE ===
+                 Customers  Churned  Churn_Rate
+InternetService                                
+Fiber optic           2483     1045       42.09
+DSL                   1937      362       18.69
+No                    1214       88        7.25
+
+=== CHURN RATE BY PAYMENTMETHOD ===
+                           Customers  Churned  Churn_Rate
+PaymentMethod                                            
+Electronic check                1891      865       45.74
+Mailed check                    1286      248       19.28
+Bank transfer (automatic)       1244      201       16.16
+Credit card (automatic)         1213      181       14.92
+
+=== CHURN RATE BY TECHSUPPORT ===
+                     Customers  Churned  Churn_Rate
+TechSupport                                        
+No                        2771     1157       41.75
+Yes                       1649      250       15.16
+No internet service       1214       88        7.25
+
+=== CHURN RATE BY ONLINESECURITY ===
+                     Customers  Churned  Churn_Rate
+OnlineSecurity                                     
+No                        2797     1173       41.94
+Yes                       1623      234       14.42
+No internet service       1214       88        7.25
+
+=== CHURN RATE BY PAPERLESSBILLING ===
+                  Customers  Churned  Churn_Rate
+PaperlessBilling                                
+Yes                    3331     1126       33.80
+No                     2303      369       16.02
+=== NUMERICAL FEATURE ANALYSIS ===
+      tenure        MonthlyCharges        TotalCharges         
+        mean median           mean median         mean   median
+Churn                                                          
+0      37.59   38.0          61.34  64.40      2564.72  1686.15
+1      18.36   10.0          74.86  79.95      1564.59   740.30
+
+=== CORRELATION WITH CHURN ===
+tenure           -0.3456
+MonthlyCharges    0.1980
+TotalCharges     -0.1938
+Name: Churn, dtype: float64
+            Metric     Value
+0       Selected K    9.0000
+1         Accuracy    0.7857
+2        Precision    0.6440
+3           Recall    0.4305
+4         F1 Score    0.5160
+5   True Negatives  946.0000
+6  False Positives   89.0000
+7  False Negatives  213.0000
+8   True Positives  161.0000
+Core model results saved successfully.
