@@ -112,6 +112,24 @@ The model found 161 of 374 churners and missed 213. Of the 278 customers it flag
 ![Part 2 Step 5: predictions and first 10 comparisons](proof_images/part2_step5_predictions.png)
 ![Part 2 Step 5: metrics, confusion matrix and classification report](proof_images/part2_step5_metrics.png)
 
+Run: Part 2, Step 6 (experiment with K values) in `churn_prediction.ipynb`. I trained one KNN model for each K in 1, 3, 5, 7, 9, 11 and 15, and recorded test accuracy, precision and recall for churners (no `pos_label`, because churn is 1). I also drew a chart of the three scores against K, saved as `churn_k_comparison.png`.
+
+Result:
+
+| K | Accuracy | Precision (churn) | Recall (churn) |
+|---|---|---|---|
+| 1 | 0.7119 | 0.4570 | 0.4545 |
+| 3 | 0.7622 | 0.5657 | 0.4492 |
+| 5 | 0.7658 | 0.5791 | 0.4305 |
+| 7 | 0.7814 | 0.6260 | 0.4385 |
+| 9 | 0.7885 | 0.6532 | 0.4332 |
+| 11 | 0.7871 | 0.6623 | 0.4037 |
+| 15 | 0.7899 | 0.6726 | 0.4064 |
+
+The best K by accuracy is 15 (0.7899), as the code picks it. Accuracy and precision go up as K grows, but recall goes down: K = 1 has the best recall (0.4545) and K = 15 has 0.4064. So the best K depends on the metric. For churn, recall matters, because a missed churner is a lost customer. No K reaches 50% recall, so changing K does not fix the main weakness of this model: it misses more than half of the churners.
+
+![Part 2 Step 6: scores for each K and the chart](proof_images/part2_step6.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
@@ -123,6 +141,8 @@ What I changed: I corrected the labels in the Step 1 print lines, in the Step 2 
 What I did in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I used `pos_label=0` so they measure malignant, and I fixed the confusion matrix labels too.
 
 Limitation: in Step 7 I picked the best K by comparing test accuracy, as the lab template does. The lab's own tip says not to use the test set to tune k. Because of this, the 93.86% for K = 9 may be slightly too optimistic. A cleaner way would be to choose K with cross-validation on the training set only. 
+
+Limitation (Part 2, Step 6): I again compared K values on the test set, which is what the lab asks for but goes against its own tip not to tune on the test data. The accuracy of 0.7899 at K = 15 may be slightly too optimistic. I also chose to report all three metrics, because the K that is best for accuracy (15) is not the best for recall (1).
 
 ## 5. One reusable rule for my next lab
 When the lab's template and the data disagree, check the real values first (for example target_names) before trusting the labels.
