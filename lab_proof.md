@@ -79,6 +79,13 @@ Result: the data has 7,043 customers and 21 columns. `df.info()` shows no missin
 ![Part 2 Step 1: tenure of churned vs stayed customers](proof_images/part2_step1_tenure.png)
 ![Part 2 Step 1: churn rate by contract type](proof_images/part2_step1_contract.png)
 
+Run: Part 2, Step 2 (data preprocessing) in `churn_prediction.ipynb`. I converted `TotalCharges` to a number with `pd.to_numeric(..., errors='coerce')` and filled the 11 blank values with 0, dropped `customerID`, mapped `Churn` to 1 (Yes) and 0 (No), mapped the two-value columns (`Partner`, `Dependents`, `PhoneService`, `PaperlessBilling`, `gender`) to 0/1, and one-hot encoded the 10 columns with more than two values using `pd.get_dummies(..., drop_first=True, dtype=int)`. Then I split the table into `X` (all columns except `Churn`) and `y` (`Churn`).
+
+Result: all 11 blank `TotalCharges` values belonged to customers with tenure 0 (not billed yet), so filling them with 0 keeps all 7,043 customers. After preprocessing, `df.info()` shows 31 columns, all numeric and with no missing values. `X` has shape (7043, 30) and `y` has shape (7043,). `'Churn' in X.columns` prints `False`, so the target is not in the inputs. `Churn` is 1 for customers who left, so precision and recall will measure churners by default and I do not need `pos_label` in Part 2.
+
+![Part 2 Step 2: X and y shapes and the check that Churn is not in X](proof_images/part2_step2.png)
+![Part 2 Step 2: df.info() after preprocessing, 31 numeric columns and no missing values](proof_images/part2_step2_info.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
