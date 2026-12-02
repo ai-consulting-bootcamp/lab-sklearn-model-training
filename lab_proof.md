@@ -38,7 +38,7 @@ Result: the model made 455 predictions for the training set and 114 for the test
 
 ![Step 5 predictions output](proof_images/step5_predict.png)
 
-Step 6 code cell in `breast_cancer_knn.ipynb`. It calculates accuracy, precision, recall, the confusion matrix and the classification report for the test set. I added `pos_label=0` to `precision_score` and `recall_score`, so they measure the malignant class (0) and not benign (1), which is the default. I also swapped the confusion matrix labels so Malignant comes first, because sklearn orders the classes 0, 1.
+Run: Step 6 code cell in `breast_cancer_knn.ipynb`. It calculates accuracy, precision, recall, the confusion matrix and the classification report for the test set. I added `pos_label=0` to `precision_score` and `recall_score`, so they measure the malignant class (0) and not benign (1), which is the default. I also swapped the confusion matrix labels so Malignant comes first, because sklearn orders the classes 0, 1.
 
 Result: test accuracy is 91.23% (training accuracy 94.73%). For malignant tumors, precision is 0.8636 and recall is 0.9048. The confusion matrix is:
 
@@ -51,8 +51,25 @@ The model found 38 of 42 malignant tumors and missed 4. Of its 44 malignant pred
 
 ![Step 6 performance metrics](proof_images/step6_evaluate.png)
 
+Run: Step 7 code cell in `breast_cancer_knn.ipynb`. It trains one KNN model for each K in 1, 3, 5, 7, 9 and 11, and records test accuracy, precision and recall. Precision and recall use `pos_label=0`, so they measure the malignant class.
+
+Result:
+
+| K | Accuracy | Precision (malignant) | Recall (malignant) |
+|---|---|---|---|
+| 1 | 0.9211 | 0.8667 | 0.9286 |
+| 3 | 0.9298 | 0.9048 | 0.9048 |
+| 5 | 0.9123 | 0.8636 | 0.9048 |
+| 7 | 0.9298 | 0.9048 | 0.9048 |
+| 9 | 0.9386 | 0.9268 | 0.9048 |
+| 11 | 0.9386 | 0.9268 | 0.9048 |
+
+The best K by test accuracy is 9 (0.9386). K = 11 gives the same scores, and the code reports the first one. The differences between K values are small: the test set has 114 patients, so one patient changes accuracy by about 0.9 percentage points. Recall for malignant stays at 0.9048 for most K values, so changing K mostly changed precision. K = 5, the starting value, was the lowest accuracy of the six.
+
+![Step 7 K values output and chart](proof_images/step7_k_values.png)
+
 ## 3. Final output
-Part 1 (breast cancer, KNN with k=5): test accuracy 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. (Step 7 and Part 2 results will be added later.)
+Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
 ## 4. One failure or limitation
 Problem: the lab says malignant = 1 and benign = 0, and its template prints and charts use those labels. In this dataset it is the opposite. `cancer_data.target_names` is `['malignant', 'benign']`, so 0 = malignant (212 samples) and 1 = benign (357 samples). The course staff confirmed the template mixes this up.
@@ -60,6 +77,8 @@ Problem: the lab says malignant = 1 and benign = 0, and its template prints and 
 What I changed: I corrected the labels in the Step 1 print lines, in the Step 2 chart legends and in the Step 3 class distribution prints. The numbers did not change, only the names.
 
 What I did in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I used `pos_label=0` so they measure malignant, and I fixed the confusion matrix labels too.
+
+Limitation: in Step 7 I picked the best K by comparing test accuracy, as the lab template does. The lab's own tip says not to use the test set to tune k. Because of this, the 93.86% for K = 9 may be slightly too optimistic. A cleaner way would be to choose K with cross-validation on the training set only. In a check I ran for myself, cross-validation preferred K = 5, so the best K is not certain. The test set is also small (114 patients), so the differences between K values are within noise.
 
 ## 5. One reusable rule for my next lab
 (One sentence, for example: "Restart and Run All before taking screenshots.")
