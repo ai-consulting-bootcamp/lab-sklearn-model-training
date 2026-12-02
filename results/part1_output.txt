@@ -1,0 +1,89 @@
+
+==================================================
+STEP 1 - LOAD DATA
+==================================================
+Number of samples: 569
+Number of features: 30
+Target classes (sklearn order): ['malignant' 'benign']
+
+Target distribution (after remap, 1 = malignant):
+  Benign (0):    357
+  Malignant (1): 212
+
+==================================================
+STEP 2 - EXPLORATION
+==================================================
+       mean radius  mean texture  mean perimeter  mean area
+count       569.00        569.00          569.00     569.00
+mean         14.13         19.29           91.97     654.89
+std           3.52          4.30           24.30     351.91
+min           6.98          9.71           43.79     143.50
+25%          11.70         16.17           75.17     420.30
+50%          13.37         18.84           86.24     551.10
+75%          15.78         21.80          104.10     782.70
+max          28.11         39.28          188.50    2501.00
+
+Missing values in the whole dataset: 0
+Saved figures/feature_distributions.png
+
+==================================================
+STEP 3 - TRAIN/TEST SPLIT
+==================================================
+Training set: 455 samples | Test set: 114 samples
+Malignant share  train: 37.4% | test: 36.8%
+
+==================================================
+STEPS 4-6 - BASELINE KNN (k=5, no scaling)
+==================================================
+
+--- KNN k=5, raw features ---
+Training accuracy: 0.9495
+Test accuracy:     0.9123
+Test precision:    0.9706
+Test recall:       0.7857
+Confusion matrix (rows = actual, cols = predicted):
+                 Benign  Malignant
+Actual Benign       71        1
+Actual Malignant     9       33
+              precision    recall  f1-score   support
+
+      benign       0.89      0.99      0.93        72
+   malignant       0.97      0.79      0.87        42
+
+    accuracy                           0.91       114
+   macro avg       0.93      0.89      0.90       114
+weighted avg       0.92      0.91      0.91       114
+
+
+--- KNN k=5, StandardScaler ---
+Training accuracy: 0.9780
+Test accuracy:     0.9561
+Test precision:    0.9744
+Test recall:       0.9048
+Confusion matrix (rows = actual, cols = predicted):
+                 Benign  Malignant
+Actual Benign       71        1
+Actual Malignant     4       38
+              precision    recall  f1-score   support
+
+      benign       0.95      0.99      0.97        72
+   malignant       0.97      0.90      0.94        42
+
+    accuracy                           0.96       114
+   macro avg       0.96      0.95      0.95       114
+weighted avg       0.96      0.96      0.96       114
+
+
+==================================================
+STEP 7 - COMPARING K VALUES (scaled)
+==================================================
+ K  CV_Accuracy  CV_Recall  Test_Accuracy  Test_Precision  Test_Recall
+ 1       0.9473     0.9176         0.9298          0.9250       0.8810
+ 3       0.9670     0.9235         0.9386          0.9730       0.8571
+ 5       0.9626     0.9176         0.9561          0.9744       0.9048
+ 7       0.9692     0.9235         0.9561          0.9744       0.9048
+ 9       0.9670     0.9176         0.9474          0.9737       0.8810
+11       0.9582     0.9000         0.9474          0.9737       0.8810
+
+Best k by cross-validated accuracy (train only): 7
+Saved figures/knn_k_comparison.png
