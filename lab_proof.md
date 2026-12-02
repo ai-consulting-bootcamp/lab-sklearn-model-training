@@ -130,8 +130,18 @@ The best K by accuracy is 15 (0.7899), as the code picks it. Accuracy and precis
 
 ![Part 2 Step 6: scores for each K and the chart](proof_images/part2_step6.png)
 
+Run: Part 2, Step 7 (analysis and recommendations) in `churn_prediction.ipynb`. I added one small cell with the tenure numbers, and then wrote my answers to the four questions of the lab in a markdown cell. The same code is in the script `churn_prediction.py`, which I ran from start to end.
+
+Result (summary of my answers):
+- Accuracy: 76.58% on the test set for K = 5 (71.19% to 78.99% across K = 1 to 15). Always predicting "stayed" gives 73.5%. For churners, precision is 0.58 and recall is 0.43 at K = 5, and no K reaches 50% recall.
+- Important features: tenure and contract type. Churners have a median tenure of 10 months, against 38 for customers who stayed, and 55.5% of churners left within 12 months, against 22.2% of the customers who stayed. Month-to-month customers churn about 43%, one-year customers about 11% and two-year customers about 3%. I did not measure the importance of the other columns.
+- Recommendations: focus retention on customers in their first 12 months, encourage month-to-month customers to take longer contracts, and do not rely on this model alone, because it finds fewer than half of the churners.
+- Limitations: low recall, unscaled features, K chosen on the test set, one split and one algorithm, imbalanced data.
+
+The full answers are in the last cells of the notebook.
+
 ## 3. Final output
-Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
+Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. Part 2 (customer churn, KNN): the baseline model with k=5 has a test accuracy of 76.58%, churn precision 0.5791 and churn recall 0.4305, with confusion matrix [[918, 117], [213, 161]]. Across K = 1 to 15 the best test accuracy is 78.99% at K = 15, but the best churn recall is only 0.4545 (K = 1), so the model misses more than half of the churners.
 
 ## 4. One failure or limitation
 Problem: the lab says malignant = 1 and benign = 0, and its template prints and charts use those labels. In this dataset it is the opposite. `cancer_data.target_names` is `['malignant', 'benign']`, so 0 = malignant (212 samples) and 1 = benign (357 samples). The course staff confirmed the template mixes this up.
