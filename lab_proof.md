@@ -98,6 +98,20 @@ Result: the model trained without errors and printed `KNN classifier trained suc
 
 ![Part 2 Step 4: KNN training output](proof_images/part2_step4.png)
 
+Run: Part 2, Step 5 (make predictions and evaluate) in `churn_prediction.ipynb`. I ran `knn.predict` on the training and test sets, printed the first 10 test predictions next to the true labels, and calculated accuracy, precision, recall, the confusion matrix and the classification report. Churn is 1, so precision and recall measure churners by default and I did not use `pos_label`. The confusion matrix is printed in the order stayed (0), churned (1).
+
+Result: the model made 5,634 predictions for the training set and 1,409 for the test set. In the first 10 test customers it got 6 right: 3 false alarms (predicted churn, but the customer stayed) and 1 missed churner. On the whole test set, accuracy is 82.77% (training) and 76.58% (test). For churners, precision is 0.5791 and recall is 0.4305. The confusion matrix is:
+
+| | Predicted stayed | Predicted churned |
+|---|---|---|
+| Actually stayed (1,035) | 918 | 117 |
+| Actually churned (374) | 213 | 161 |
+
+The model found 161 of 374 churners and missed 213. Of the 278 customers it flagged as churners, 117 stayed. A model that always predicts "stayed" would be right 73.5% of the time, so 76.58% accuracy is only about 3 points better than that, and accuracy alone hides how many churners are missed.
+
+![Part 2 Step 5: predictions and first 10 comparisons](proof_images/part2_step5_predictions.png)
+![Part 2 Step 5: metrics, confusion matrix and classification report](proof_images/part2_step5_metrics.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
