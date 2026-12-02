@@ -1,0 +1,31 @@
+,corr_with_churn
+tenure,-0.35222867011307796
+Contract_Two year,-0.3022534693496508
+StreamingMovies_No internet service,-0.22789044975609343
+StreamingTV_No internet service,-0.22789044975609343
+TechSupport_No internet service,-0.22789044975609343
+InternetService_No,-0.22789044975609343
+OnlineSecurity_No internet service,-0.22789044975609343
+DeviceProtection_No internet service,-0.22789044975609343
+OnlineBackup_No internet service,-0.22789044975609343
+TotalCharges,-0.1983242626039955
+Contract_One year,-0.177820018349908
+OnlineSecurity_Yes,-0.1712262919485527
+TechSupport_Yes,-0.1646735559015938
+Dependents,-0.16422140157972523
+Partner,-0.1504475449591766
+PaymentMethod_Credit card (automatic),-0.13430175066262842
+PaymentMethod_Mailed check,-0.0916828385884293
+OnlineBackup_Yes,-0.0822548689381425
+DeviceProtection_Yes,-0.06615979128028991
+MultipleLines_No phone service,-0.011941980029003076
+gender,0.008612095078997784
+PhoneService,0.011941980029003079
+MultipleLines_Yes,0.040102127699826136
+StreamingMovies_Yes,0.06138154801518703
+StreamingTV_Yes,0.06322774611875741
+SeniorCitizen,0.15088932817647308
+PaperlessBilling,0.19182533166646792
+MonthlyCharges,0.193356422237847
+PaymentMethod_Electronic check,0.30191874901128474
+InternetService_Fiber optic,0.3080197449448228
