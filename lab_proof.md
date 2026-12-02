@@ -38,15 +38,28 @@ Result: the model made 455 predictions for the training set and 114 for the test
 
 ![Step 5 predictions output](proof_images/step5_predict.png)
 
+Step 6 code cell in `breast_cancer_knn.ipynb`. It calculates accuracy, precision, recall, the confusion matrix and the classification report for the test set. I added `pos_label=0` to `precision_score` and `recall_score`, so they measure the malignant class (0) and not benign (1), which is the default. I also swapped the confusion matrix labels so Malignant comes first, because sklearn orders the classes 0, 1.
+
+Result: test accuracy is 91.23% (training accuracy 94.73%). For malignant tumors, precision is 0.8636 and recall is 0.9048. The confusion matrix is:
+
+| | Predicted malignant | Predicted benign |
+|---|---|---|
+| Actually malignant (42) | 38 | 4 |
+| Actually benign (72) | 6 | 66 |
+
+The model found 38 of 42 malignant tumors and missed 4. Of its 44 malignant predictions, 6 were false alarms. Test accuracy is above the lab's 90% target, but only by about one point.
+
+![Step 6 performance metrics](proof_images/step6_evaluate.png)
+
 ## 3. Final output
-(The final results go here: accuracy, the confusion matrix, the best K, and the churn results.)
+Part 1 (breast cancer, KNN with k=5): test accuracy 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. (Step 7 and Part 2 results will be added later.)
 
 ## 4. One failure or limitation
 Problem: the lab says malignant = 1 and benign = 0, and its template prints and charts use those labels. In this dataset it is the opposite. `cancer_data.target_names` is `['malignant', 'benign']`, so 0 = malignant (212 samples) and 1 = benign (357 samples). The course staff confirmed the template mixes this up.
 
 What I changed: I corrected the labels in the Step 1 print lines, in the Step 2 chart legends and in the Step 3 class distribution prints. The numbers did not change, only the names.
 
-What I will do in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I will use `pos_label=0` so they measure malignant, and I will fix the confusion matrix labels too.
+What I did in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I used `pos_label=0` so they measure malignant, and I fixed the confusion matrix labels too.
 
 ## 5. One reusable rule for my next lab
 (One sentence, for example: "Restart and Run All before taking screenshots.")
