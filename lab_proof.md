@@ -68,6 +68,17 @@ The best K by test accuracy is 9 (0.9386). K = 11 gives the same scores, and the
 
 ![Step 7 K values output and chart](proof_images/step7_k_values.png)
 
+### Part 2: customer churn
+Data: Telco Customer Churn from Kaggle (`blastchar/telco-customer-churn`), downloaded with `kagglehub` and saved as `WA_Fn-UseC_-Telco-Customer-Churn.csv` next to the notebook. Work is in `churn_prediction.ipynb`.
+
+Run: Part 2, Step 1 (load and explore) in `churn_prediction.ipynb`. I loaded the CSV with `pd.read_csv`, checked `df.shape`, `df.info()` and `df.isnull().sum()`, counted the `Churn` classes with `value_counts()`, and drew two charts: tenure for churned vs stayed customers, and churn rate by contract type.
+
+Result: the data has 7,043 customers and 21 columns. `df.info()` shows no missing values. `TotalCharges` is read as text (`str`) and not as a number, so it must be converted in Step 2. The target is imbalanced: 5,174 customers stayed (73.46%) and 1,869 churned (26.54%). A model that always predicts "No" would be about 73.5% accurate and find no churners. In the tenure chart, churned customers are concentrated in the first months, while stayed customers are spread out and peak at about 70 months. In the contract chart, month-to-month customers churn most (about 43%), one-year customers about 11% and two-year customers about 3%.
+
+![Part 2 Step 1: churn class counts](proof_images/part2_step1_target.png)
+![Part 2 Step 1: tenure of churned vs stayed customers](proof_images/part2_step1_tenure.png)
+![Part 2 Step 1: churn rate by contract type](proof_images/part2_step1_contract.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
