@@ -33,6 +33,8 @@
 - **Limitation 2:** k=11 was the largest value I tried, so a higher k might be even better. I also picked k by looking at the test set, which is a little like peeking; a separate validation set would be better.
 - **Reusable rule:** Always check the labels yourself (`target_names`) before trusting the lab text, and always look at the confusion matrix, not only accuracy.
 
+- **Part 1 Step 2 (data exploration, added after the review marked it not attempted):** `df.describe()` showed the 30 features have very different scales (for example `mean area` averages about 655, `mean smoothness` about 0.096), which is why scaling matters for KNN. There are 0 missing values. The `target` mean is 0.627, so 62.7% of samples are benign and 37.3% malignant. The histogram of `mean radius` by target shows malignant tumors tend to be bigger than benign ones.
+
 ## Part 2 (Telco churn): mistakes and fixes
 
 6. **Part 2, Step 1, `TotalCharges` was text.** `df.info()` showed `TotalCharges` as `str` (text) even though it holds money amounts, and `isnull()` reported 0 missing, because the blanks were spaces, not real empty cells. Fix: `pd.to_numeric(df['TotalCharges'], errors='coerce')` turned the blanks into NaN and found 11 rows. All 11 have `tenure` 0 (brand-new customers who haven't been billed), so I filled them with 0 with `fillna(0)` instead of deleting the rows. After the fix: 0 missing, dtype `float64`.
