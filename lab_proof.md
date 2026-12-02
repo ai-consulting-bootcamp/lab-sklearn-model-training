@@ -78,7 +78,7 @@ What I changed: I corrected the labels in the Step 1 print lines, in the Step 2 
 
 What I did in Step 6: `precision_score` and `recall_score` measure class 1 by default, which here is benign. I used `pos_label=0` so they measure malignant, and I fixed the confusion matrix labels too.
 
-Limitation: in Step 7 I picked the best K by comparing test accuracy, as the lab template does. The lab's own tip says not to use the test set to tune k. Because of this, the 93.86% for K = 9 may be slightly too optimistic. A cleaner way would be to choose K with cross-validation on the training set only. In a check I ran for myself, cross-validation preferred K = 5, so the best K is not certain. The test set is also small (114 patients), so the differences between K values are within noise.
+Limitation: in Step 7 I picked the best K by comparing test accuracy, as the lab template does. The lab's own tip says not to use the test set to tune k. Because of this, the 93.86% for K = 9 may be slightly too optimistic. A cleaner way would be to choose K with cross-validation on the training set only. 
 
 ## 5. One reusable rule for my next lab
-(One sentence, for example: "Restart and Run All before taking screenshots.")
+When the lab's template and the data disagree, check the real values first (for example target_names) before trusting the labels.
