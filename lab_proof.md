@@ -86,6 +86,12 @@ Result: all 11 blank `TotalCharges` values belonged to customers with tenure 0 (
 ![Part 2 Step 2: X and y shapes and the check that Churn is not in X](proof_images/part2_step2.png)
 ![Part 2 Step 2: df.info() after preprocessing, 31 numeric columns and no missing values](proof_images/part2_step2_info.png)
 
+Run: Part 2, Step 3 (split the data) in `churn_prediction.ipynb`. I split `X` and `y` with `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)` and printed the shapes and the class counts of the training and test sets. In `y`, 0 means the customer stayed and 1 means the customer churned.
+
+Result: the training set has 5,634 customers and the test set has 1,409, with 30 columns each. Training set: 4,139 stayed and 1,495 churned. Test set: 1,035 stayed and 374 churned. Because of `stratify=y`, both sets have the same churn rate as the full data (26.5%). The model will learn only from the training set, and the test set stays hidden until the evaluation.
+
+![Part 2 Step 3: train/test split sizes and class counts](proof_images/part2_step3.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
