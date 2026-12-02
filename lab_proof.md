@@ -92,6 +92,12 @@ Result: the training set has 5,634 customers and the test set has 1,409, with 30
 
 ![Part 2 Step 3: train/test split sizes and class counts](proof_images/part2_step3.png)
 
+Run: Part 2, Step 4 (train a KNN model) in `churn_prediction.ipynb`. I created `KNeighborsClassifier(n_neighbors=5)` and trained it with `knn.fit(X_train, y_train)`. I did not scale the features, so this is a baseline model.
+
+Result: the model trained without errors and printed `KNN classifier trained successfully!` and `Number of neighbors (k): 5`. For a new customer, KNN finds the 5 most similar customers in the training data (by their 30 columns) and goes with the majority. It was trained on the training set only (5,634 customers), so the 1,409 test customers are still unseen.
+
+![Part 2 Step 4: KNN training output](proof_images/part2_step4.png)
+
 ## 3. Final output
 Part 1 (breast cancer, KNN): with k=5 the test accuracy is 91.23%, malignant precision 0.8636, malignant recall 0.9048, confusion matrix [[38, 4], [6, 66]]. Across K = 1 to 11 the best test accuracy is 93.86% at K = 9. (Part 2 results will be added later.)
 
