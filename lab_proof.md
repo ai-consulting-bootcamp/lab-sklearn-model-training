@@ -32,6 +32,12 @@ Result: the model trained without errors and printed `KNN classifier trained suc
 
 ![Step 4 KNN training output](proof_images/step4_train.png)
 
+Run: Step 5 code cell in `breast_cancer_knn.ipynb`. It runs `knn.predict` on the training set and on the test set. I also printed the first 10 test predictions next to the true labels.
+
+Result: the model made 455 predictions for the training set and 114 for the test set. In the first 10 test patients, the model's guess matched the true diagnosis in 9 cases. It missed one (it predicted malignant, 0, where the true label was benign, 1). The full accuracy, precision and recall are calculated in Step 6.
+
+![Step 5 predictions output](proof_images/step5_predict.png)
+
 ## 3. Final output
 (The final results go here: accuracy, the confusion matrix, the best K, and the churn results.)
 
