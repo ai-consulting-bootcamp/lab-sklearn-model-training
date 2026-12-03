@@ -1,0 +1,37 @@
+{
+  "listings": [
+    {
+      "id": 15970,
+      "name": "Turtle Check Men Navy Blue Shirt",
+      "category": "Shirts",
+      "price": 29.99,
+      "title": "Navy Blue Check Shirt",
+      "description": "Sample response for testing JSON parsing.",
+      "features": [
+        "Check pattern"
+      ],
+      "keywords": "navy shirt, check shirt"
+    },
+    {
+      "id": 39386,
+      "name": "Peter England Men Party Blue Jeans",
+      "category": "Jeans",
+      "price": 29.99,
+      "title": "Navy Blue Check Shirt",
+      "description": "Sample response for testing JSON parsing.",
+      "features": [
+        "Check pattern"
+      ],
+      "keywords": "navy shirt, check shirt"
+    }
+  ],
+  "failures": [
+    {
+      "id": 0,
+      "name": "Turtle Check Men Navy Blue Shirt",
+      "category": "Shirts",
+      "price": 29.99,
+      "error": "URLError"
+    }
+  ]
+}
